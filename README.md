@@ -56,6 +56,21 @@ OR modify Tomcat’s startup to include –Duser.home=“<new_path>” in Java a
 - Solution: Run AltoroJ's Gradle build in order to download required third party libraries and build AltoroJ
 
 
+## Security Scanning Integrations
+
+### Snyk Integration
+AltoroJ is integrated with Snyk for dependency vulnerability scanning and static code analysis:
+- See [SNYK_INTEGRATION.md](SNYK_INTEGRATION.md) for complete setup guide
+- Automated scanning via GitHub Actions
+- Web dashboard monitoring at https://app.snyk.io
+
+### Probely Integration  
+AltoroJ is also integrated with Probely (Snyk API & Web) for dynamic web application security testing:
+- See [PROBELY_INTEGRATION.md](PROBELY_INTEGRATION.md) for complete setup guide
+- Dynamic application security testing (DAST)
+- API security scanning capabilities
+- Web dashboard at https://app.probely.com
+
 #License
 
 All files found in this project are licensed under the [Apache License 2.0](https://github.com/AppSecDev/AltoroJ/blob/master/LICENSE).
