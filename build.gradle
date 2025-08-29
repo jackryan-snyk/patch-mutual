@@ -1,9 +1,20 @@
 
-apply plugin: 'war'
+plugins {
+    id 'war'
+    id 'io.snyk.gradle.plugin.snykplugin' version '0.4'
+}
 
 webAppDirName = 'WebContent'
 sourceCompatibility = "1.7"; 
 targetCompatibility = "1.7";
+
+// Snyk configuration
+snyk {
+    severity = 'low'
+    api = System.getenv('SNYK_TOKEN') ?: ''
+    autoDownload = true
+    autoUpdate = true
+}
 
 repositories {
 	mavenCentral()
