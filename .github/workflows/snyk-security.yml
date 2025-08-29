@@ -18,17 +18,18 @@ jobs:
         java-version: '11'
         distribution: 'temurin'
         
-    - name: Run Snyk to check for vulnerabilities
-      uses: snyk/actions/gradle@master
-      env:
-        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      with:
-        args: --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof --project-name=patch-mutual
+    - name: Make gradlew executable
+      run: chmod +x ./gradlew
         
-    - name: Run Snyk Code test
-      uses: snyk/actions/gradle@master
+    - name: Run Snyk to check for vulnerabilities
+      uses: snyk/actions/setup@master
+    
+    - name: Snyk test
+      run: snyk test --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof --project-name=patch-mutual
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      with:
-        command: code test
-        args: --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof
+        
+    - name: Snyk Code test
+      run: snyk code test --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
