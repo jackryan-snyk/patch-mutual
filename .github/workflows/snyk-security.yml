@@ -25,11 +25,17 @@ jobs:
       uses: snyk/actions/setup@master
     
     - name: Snyk test
-      run: snyk test --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof --project-name=patch-mutual
+      if: env.SNYK_TOKEN != ''
+      run: snyk test --all-projects --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         
     - name: Snyk Code test
+      if: env.SNYK_TOKEN != ''
       run: snyk code test --org=jack.ryan-BF8oF4wTJHiexMNe8DzVof
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        
+    - name: Snyk Token Missing Notice
+      if: env.SNYK_TOKEN == ''
+      run: echo "⚠️ SNYK_TOKEN secret not configured. Snyk CLI scanning skipped. See SNYK_INTEGRATION.md for setup instructions."

@@ -80,6 +80,27 @@ Runtime agent configuration with project ID and organization settings.
 ### Gradle Integration
 Snyk plugin configured in `build.gradle` for automated scanning during builds.
 
+## GitHub Actions Setup
+
+### Required Secret Configuration
+To enable automated Snyk scanning in GitHub Actions, configure the `SNYK_TOKEN` secret:
+
+1. Go to your repository Settings → Secrets and variables → Actions
+2. Click "New repository secret"
+3. Name: `SNYK_TOKEN`
+4. Value: Your Snyk API token (get from https://app.snyk.io/account)
+5. Click "Add secret"
+
+### Without SNYK_TOKEN
+If `SNYK_TOKEN` is not configured, the GitHub Actions workflow will skip Snyk CLI scanning but continue to pass. The Snyk integration will still work via the web dashboard and other authentication methods.
+
+### Manual Token Generation
+1. Visit https://app.snyk.io/account
+2. Go to "General Account Settings"
+3. Click "Auth Token" section
+4. Generate a new token or copy existing token
+5. Add as `SNYK_TOKEN` secret in GitHub repository settings
+
 ## Monitoring & Reporting
 
 ### Web Dashboard
